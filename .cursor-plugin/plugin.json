@@ -1,0 +1,11 @@
+{
+  "name": "mazdek-ai",
+  "version": "1.2.0",
+  "description": "Kurdish language tools for your agent: translation across 250+ languages, Kurdish spell and grammar checking (Kurmancî, Soranî, Kirmanckî), diacritic completion, Soranî script transliteration and speech-to-text.",
+  "author": { "name": "mazdek GmbH" },
+  "homepage": "https://mazdek.ai",
+  "repository": "https://github.com/mazdek-stack/mazdek-ai-mcp",
+  "license": "MIT",
+  "keywords": ["kurdish", "kurmanji", "sorani", "zazaki", "translation", "localization", "spellcheck", "grammar", "speech-to-text", "i18n"],
+  "logo": "assets/logo.svg"
+}

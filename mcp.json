@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mazdek-ai": {
+      "url": "https://api.mazdek.ai/api/mcp"
+    }
+  }
+}
