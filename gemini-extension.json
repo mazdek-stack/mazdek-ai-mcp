@@ -4,7 +4,7 @@
   "description": "Kurdish language tools: translation (250+ languages), Kurdish spell and grammar checking, diacritics, Soranî transliteration and speech-to-text.",
   "mcpServers": {
     "mazdek-ai": {
-      "httpUrl": "https://api.mazdek.ai/api/mcp"
+      "httpUrl": "https://api.mazdek.ai/api/mcp/full"
     }
   },
   "contextFileName": "GEMINI.md"

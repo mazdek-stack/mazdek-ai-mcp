@@ -18,7 +18,21 @@ Streamable HTTP. Listed in the official MCP registry as `ai.mazdek/mazdek-ai`.
 | `mazdek_complete_diacritics` | Restore missing Kurdish diacritics (`e` → `ê`, `s` → `ş`, …) |
 | `mazdek_transliterate_sorani` | Convert Soranî between Arabic and Latin script |
 | `mazdek_transcribe` + `mazdek_transcription_result` | Speech-to-text for an audio or video link, with dedicated Kurdish speech recognition |
+| `mazdek_transcription_subtitles` | A finished transcription as an SRT or WebVTT subtitle file |
+| `mazdek_summarize` | A text or transcript as a summary, structured notes, a news article or post drafts |
 | `mazdek_list_translate_languages`, `mazdek_list_spellcheck_languages` | The supported languages |
+
+Rule-based Kurdish tools (the same result every time, no model involved):
+
+| Tool | What it does |
+|---|---|
+| `mazdek_find_verb`, `mazdek_conjugate_verb` | Full conjugation tables of a Kurdish verb: every tense, all persons, affirmative and negative |
+| `mazdek_number_to_words`, `mazdek_amount_to_words`, `mazdek_time_to_words` | Numbers, amounts of money and clock times written in Kurdish words |
+| `mazdek_kurdish_date` | Convert a date to or from the Kurdish calendar, with month and weekday names |
+| `mazdek_sort_kurdish` | Sort a list in Kurdish alphabetical order |
+| `mazdek_syllabify` | Split Kurdish text into syllables and count them per line |
+
+Kurdish writing tools (`mazdek_app_*`, sign-in connections): invitation and condolence texts, short speeches, poems, greeting messages, formal letters and petitions, explanations of a Kurdish sentence's grammar, a word or a proverb, plain-language rewriting, translation between Kurdish dialects and spelling fixes for Kurdish subtitles that keep the timing.
 
 Typical uses: localising an app or website into Kurdish, proofreading Kurdish copy before it ships, subtitling Kurdish recordings, and reading Kurdish sources while you work in another language.
 
@@ -28,11 +42,11 @@ You need a mazdek account ([sign up](https://mazdek.ai)). Most clients connect b
 
 ### Claude (claude.ai, Claude Desktop)
 
-Open the connector directory and search for **mazdek AI**, or add `https://api.mazdek.ai/api/mcp` as a custom connector.
+Open the connector directory and search for **mazdek AI** (the language tools), or add `https://api.mazdek.ai/api/mcp/full` as a custom connector to get the audio tools as well.
 
 ### ChatGPT
 
-Add a custom connector (app) in the ChatGPT settings with the address `https://api.mazdek.ai/api/mcp` and OAuth as the authentication method.
+Add a custom connector (app) in the ChatGPT settings with the address `https://api.mazdek.ai/api/mcp/full` and OAuth as the authentication method.
 
 ### Cursor
 
@@ -41,7 +55,7 @@ Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 ```json
 {
   "mcpServers": {
-    "mazdek-ai": { "url": "https://api.mazdek.ai/api/mcp" }
+    "mazdek-ai": { "url": "https://api.mazdek.ai/api/mcp/full" }
   }
 }
 ```
@@ -53,7 +67,7 @@ Add to `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "mazdek-ai": { "type": "http", "url": "https://api.mazdek.ai/api/mcp" }
+    "mazdek-ai": { "type": "http", "url": "https://api.mazdek.ai/api/mcp/full" }
   }
 }
 ```
@@ -67,7 +81,7 @@ gemini extensions install https://github.com/mazdek-stack/mazdek-ai-mcp
 ### Claude Code
 
 ```bash
-claude mcp add --transport http mazdek-ai https://api.mazdek.ai/api/mcp
+claude mcp add --transport http mazdek-ai https://api.mazdek.ai/api/mcp/full
 ```
 
 ### With an API key instead of sign-in
@@ -91,7 +105,8 @@ Never commit a key to a repository.
 
 - Long texts: split on paragraph boundaries and call a tool once per part.
 - Transcription is asynchronous: start it, then poll for the result.
-- Spell checking, diacritic completion, transliteration and the language lists do not use up your account's allowance; translation, grammar checking and transcription do.
+- Two addresses for sign-in connections: `https://api.mazdek.ai/api/mcp` carries the language tools (this is what Claude's directory lists); `https://api.mazdek.ai/api/mcp/full` adds the audio tools: text-to-speech, audiobooks from text, voice isolation for a recording, and songs and sound effects where the account has them. The configurations in this repository use the full address.
+- Spell checking, diacritic completion, transliteration, the rule-based tools and the language lists do not use up your account's allowance; translation, grammar checking, transcription and the writing tools do.
 
 ## Links
 
